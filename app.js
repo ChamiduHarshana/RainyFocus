@@ -11,7 +11,7 @@
 // 1. Configurable Release Constants & Theme Palettes
 // ============================================================================
 export const RELEASE_APK_URL =
-  'https://github.com/rainyfocus/rainyfocus/releases/download/v1.0.0/RainyFocus-v1.0.0.apk';
+  'https://github.com/ChamiduHarshana/RainyFocus/releases/download/v1.0.0/app-release.apk';
 
 // Replace with your preferred Ko-fi, Buy Me a Coffee, Stripe, or supporter page URL
 export const DONATE_URL =
