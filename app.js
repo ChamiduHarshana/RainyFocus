@@ -10,11 +10,11 @@
 // ============================================================================
 // 1. Configurable Release Constants & Theme Palettes
 // ============================================================================
-export const RELEASE_APK_URL =
+const RELEASE_APK_URL =
   'https://github.com/ChamiduHarshana/RainyFocus/releases/download/v1.0.0/app-release.apk';
 
 // Replace with your preferred Ko-fi, Buy Me a Coffee, Stripe, or supporter page URL
-export const DONATE_URL =
+const DONATE_URL =
   'https://wa.me/94741773522?text=Hi%20Chamidu%2C%20I%20would%20like%20to%20support%20RainyFocus%20and%20xCHAMi%20STUDIO.';
 
 const CYCLE_THEMES = [
@@ -188,6 +188,11 @@ function initBackgroundSong() {
 
   // iPhone wala audio.volume wada karanne na, e nisa Web Audio gain eka use karanawa
   const connectGain = () => {
+    // audio.volume wada karana devices (Android, computer) walata Web Audio ona na
+    const probe = new Audio();
+    probe.volume = 0.5;
+    if (probe.volume === 0.5 && !/iPad|iPhone|iPod/.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1 && /Mac/.test(navigator.userAgent))) return;
+    if (location.protocol === 'file:') return;
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return;
     if (!ctx) {
