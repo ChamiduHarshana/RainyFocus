@@ -160,7 +160,7 @@ function initSakuraPetals() {
 // 4. Background Song (GitHub ekata dapu MP3 eka)
 // ============================================================================
 // Oyage song eke link eka hari file name eka hari methanata danna
-const SONG_URL = 'song.mp3';
+const SONG_URL = 'https://github.com/ChamiduHarshana/RainyFocus/raw/refs/heads/main/song.mp3';
 
 function initBackgroundSong() {
   const song = new Audio(SONG_URL);
