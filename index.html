@@ -102,6 +102,59 @@
     <!-- Automated Live Multiplayer Cursors Overlay -->
     <div id="live-cursors-layer" class="live-cursors-layer" aria-hidden="true"></div>
 
+    <!-- Artistic Right-Side Glass Audio Control (Mute/Unmute + Smooth Volume Slider) -->
+    <div
+      id="right-audio-widget"
+      class="glass-panel right-audio-widget"
+      role="region"
+      aria-label="Audio controls"
+    >
+      <button
+        type="button"
+        id="audio-mute-btn"
+        class="audio-mute-btn"
+        aria-label="Unmute background sound"
+        aria-pressed="false"
+        title="Mute / Unmute"
+      >
+        <span class="audio-orb-ring" aria-hidden="true"></span>
+        <svg
+          id="icon-sound-off"
+          class="audio-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <line x1="22" y1="9" x2="16" y2="15" />
+          <line x1="16" y1="9" x2="22" y2="15" />
+        </svg>
+        <span id="icon-sound-on" class="eq-bars" aria-hidden="true" hidden>
+          <span class="eq-bar eq-1"></span>
+          <span class="eq-bar eq-2"></span>
+          <span class="eq-bar eq-3"></span>
+          <span class="eq-bar eq-4"></span>
+        </span>
+      </button>
+
+      <div class="audio-slider-wrap">
+        <input
+          type="range"
+          id="audio-volume-slider"
+          class="audio-volume-slider"
+          min="0"
+          max="100"
+          value="30"
+          aria-label="Sound volume"
+        />
+        <span id="audio-volume-pct" class="audio-volume-pct mono tabular-nums">0%</span>
+      </div>
+    </div>
+
     <!-- Top Navigation Bar (Strict 3-zone contract) -->
     <header class="site-header" id="top">
       <div class="container header-inner">

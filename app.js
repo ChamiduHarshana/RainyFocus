@@ -159,23 +159,95 @@ function initSakuraPetals() {
 // ============================================================================
 // 4. Background Song (GitHub ekata dapu MP3 eka)
 // ============================================================================
-// Oyage song eke link eka hari file name eka hari methanata danna
-const SONG_URL = 'https://github.com/ChamiduHarshana/RainyFocus/raw/refs/heads/main/song.mp3';
+// Song eka index.html thiyena thanama thiyenna one
+const SONG_URL = './song.mp3';
 
 function initBackgroundSong() {
   const song = new Audio(SONG_URL);
   song.loop = true;
-  song.volume = 0.5;
   song.preload = 'auto';
 
-  const events = ['click', 'keydown', 'touchend'];
-  const cleanup = () => events.forEach((e) => document.removeEventListener(e, play));
-  const play = () => {
-    song.play().then(cleanup).catch(() => {});
+  const widget = $('#right-audio-widget');
+  const btn = $('#audio-mute-btn');
+  const slider = $('#audio-volume-slider');
+  const pct = $('#audio-volume-pct');
+
+  let volume = 0.3;
+  let userStopped = false;
+  let ctx = null;
+  let gain = null;
+
+  const applyVolume = () => {
+    if (gain) {
+      gain.gain.value = volume;
+      song.volume = 1;
+    } else {
+      song.volume = volume;
+    }
   };
 
-  // Browser eka autoplay block kaloth, palaweni click/tap eken play wenawa
-  events.forEach((e) => document.addEventListener(e, play, { passive: true }));
+  // iPhone wala audio.volume wada karanne na, e nisa Web Audio gain eka use karanawa
+  const connectGain = () => {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    if (!ctx) {
+      // iPhone silent switch eka on unath song eka ahenna
+      if (navigator.audioSession) navigator.audioSession.type = 'playback';
+      ctx = new AudioCtx();
+      gain = ctx.createGain();
+      ctx.createMediaElementSource(song).connect(gain);
+      gain.connect(ctx.destination);
+      applyVolume();
+    }
+    if (ctx.state !== 'running') ctx.resume().catch(() => {});
+  };
+
+  const syncUI = () => {
+    const playing = !song.paused;
+    const shown = playing ? Math.round(volume * 100) : 0;
+    widget?.classList.toggle('is-playing', playing);
+    btn?.setAttribute('aria-pressed', String(playing));
+    btn?.setAttribute('aria-label', playing ? 'Stop background song' : 'Play background song');
+    $('#icon-sound-off')?.toggleAttribute('hidden', playing);
+    $('#icon-sound-on')?.toggleAttribute('hidden', !playing);
+    if (slider) {
+      slider.value = String(Math.round(volume * 100));
+      slider.style.setProperty('--vol-fill', `${Math.round(volume * 100)}%`);
+    }
+    if (pct) pct.textContent = `${shown}%`;
+  };
+
+  const play = () => song.play().catch(() => {});
+
+  // Palaweni click/tap/key eken song eka patan gannawa
+  const events = ['click', 'touchend', 'keydown'];
+  const unlock = (e) => {
+    if (e.target?.closest?.('#audio-mute-btn')) return;
+    if (!userStopped) {
+      connectGain();
+      play();
+    }
+  };
+  events.forEach((e) => document.addEventListener(e, unlock, { passive: true }));
+
+  btn?.addEventListener('click', () => {
+    connectGain();
+    userStopped = !song.paused;
+    if (userStopped) song.pause();
+    else play();
+  });
+
+  slider?.addEventListener('input', () => {
+    volume = Number(slider.value) / 100;
+    applyVolume();
+    syncUI();
+  });
+
+  song.addEventListener('play', syncUI);
+  song.addEventListener('pause', syncUI);
+
+  applyVolume();
+  syncUI();
   play();
 }
 
